@@ -1,0 +1,353 @@
+/* ===========================================================
+   Hand area — sits between the ship panel (bottom-left) and
+   the target panel (bottom-right). Cards lay out horizontally
+   with shrink-when-crowded spacing. Hover lifts the card and
+   shows a full-size preview floating above the hand.
+   =========================================================== */
+
+.hand {
+  position: absolute;
+  bottom: 1rem;
+  /* Leave room for the ship panel + power card (left) and target panel (right). */
+  left: calc(312px + 2rem + 154px + 1rem);
+  right: calc(312px + 2rem);
+  height: 260px; /* small card (231) + lift + breathing */
+  z-index: 4;
+  pointer-events: none; /* slots opt back in below */
+}
+
+.hand__cards {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+
+.hand__slot {
+  position: relative;
+  pointer-events: auto;
+  transition: transform 120ms ease-out, filter 150ms ease-out;
+}
+
+.hand__slot:last-child {
+  margin-right: 0 !important;
+}
+
+.hand__slot--hovered {
+  transform: translateY(-12px);
+  z-index: 5;
+}
+
+.hand__slot--playable {
+  cursor: pointer;
+}
+
+.hand__slot--playable .card {
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4) inset,
+    0 0 18px color-mix(in srgb, var(--card-accent) 65%, transparent),
+    0 4px 14px rgba(0, 0, 0, 0.6);
+}
+
+.hand__slot--unplayable {
+  cursor: not-allowed;
+  filter: grayscale(0.55) brightness(0.7);
+}
+
+.hand__slot-num {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(10, 20, 40, 0.92);
+  border: 1px solid rgba(140, 200, 255, 0.75);
+  color: #eaf4ff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 6;
+  box-shadow:
+    0 0 6px rgba(80, 140, 220, 0.5),
+    0 1px 3px rgba(0, 0, 0, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+
+.hand__slot-reason {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 4px 10px;
+  background: rgba(0, 0, 0, 0.78);
+  border: 1px solid rgba(255, 120, 120, 0.55);
+  border-radius: 4px;
+  color: #ffb3b3;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.hand__slot-warn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 5px 12px;
+  background: rgba(40, 25, 0, 0.88);
+  border: 1px solid rgba(255, 190, 100, 0.75);
+  border-radius: 4px;
+  color: #ffd89a;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  pointer-events: none;
+  white-space: nowrap;
+  text-shadow: 0 0 6px rgba(255, 180, 80, 0.7);
+}
+
+/* ---------- Pending-play visuals ---------- */
+
+.hand__slot--source {
+  transform: translateY(-14px);
+  z-index: 5;
+  cursor: pointer;
+}
+.hand__slot--source .card {
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4) inset,
+    0 0 0 2px color-mix(in srgb, var(--card-accent) 90%, transparent),
+    0 0 26px color-mix(in srgb, var(--card-accent) 85%, transparent),
+    0 6px 18px rgba(0, 0, 0, 0.7);
+}
+
+.hand__slot--pickable {
+  cursor: pointer;
+  animation: pickable-pulse 1.4s ease-in-out infinite;
+}
+.hand__slot--pickable .card {
+  outline: 2px solid rgba(255, 213, 74, 0.85);
+  outline-offset: -1px;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4) inset,
+    0 0 18px rgba(255, 213, 74, 0.55),
+    0 4px 14px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes pickable-pulse {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+.hand__slot--picked {
+  cursor: default;
+  filter: brightness(0.7) saturate(0.85);
+}
+.hand__slot--picked .card {
+  outline: 2px solid rgba(180, 180, 200, 0.7);
+  outline-offset: -1px;
+}
+
+.hand__slot-badge {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  font-weight: 700;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.hand__slot-badge--source {
+  background: rgba(0, 0, 0, 0.78);
+  color: #f3faff;
+  border: 1px solid color-mix(in srgb, var(--card-accent) 80%, transparent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--card-accent) 60%, transparent);
+}
+
+.hand__slot-badge--picked {
+  background: rgba(0, 0, 0, 0.78);
+  color: #d0d8e6;
+  border: 1px solid rgba(180, 200, 220, 0.45);
+}
+
+/* Floating full-size preview centered above the hand. */
+.hand__preview-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 18px);
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* ===========================================================
+   Card frame — mirrors the .ship-panel / .target-panel look.
+   --card-accent is set per-card from the weapon's color.
+   =========================================================== */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: rgba(10, 20, 40, 0.78);
+  border: 1px solid color-mix(in srgb, var(--card-accent) 60%, transparent);
+  border-radius: 10px;
+  backdrop-filter: blur(3px);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4) inset,
+    0 0 14px color-mix(in srgb, var(--card-accent) 35%, transparent),
+    0 4px 14px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  color: #eaf4ff;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  user-select: none;
+}
+
+.card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card-accent) 35%, transparent) 0%,
+    transparent 100%
+  );
+  border-bottom: 1px solid color-mix(in srgb, var(--card-accent) 35%, transparent);
+}
+
+.card__name {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #f3faff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card__cost {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-left: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff5b0;
+  background: rgba(247, 201, 72, 0.18);
+  border: 1px solid rgba(255, 215, 102, 0.7);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(255, 200, 80, 0.4);
+}
+
+.card__art {
+  flex: 1 1 auto;
+  position: relative;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid rgba(140, 200, 255, 0.12);
+}
+
+.card__art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Subtle inner shadow over the art to anchor it inside the frame. */
+  box-shadow:
+    inset 0 -16px 24px -10px rgba(0, 0, 0, 0.7),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.4);
+  user-select: none;
+}
+
+.card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  color: rgba(220, 235, 255, 0.85);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.card__range {
+  color: var(--card-accent);
+  font-weight: 600;
+}
+
+.card__damage {
+  color: #ff9090;
+  font-weight: 600;
+}
+
+/* Full-size additions */
+.card--full .card__header {
+  padding: 14px 16px;
+}
+
+.card--full .card__name {
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+}
+
+.card--full .card__cost {
+  width: 28px;
+  height: 28px;
+  font-size: 1.1rem;
+}
+
+.card--full .card__footer {
+  display: none; /* full version has the body block instead */
+}
+
+.card__body {
+  padding: 12px 16px 14px;
+  background: rgba(0, 0, 0, 0.55);
+  border-top: 1px solid color-mix(in srgb, var(--card-accent) 30%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.card__body-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: rgba(220, 235, 255, 0.85);
+}
+
+.card__body-key {
+  color: rgba(200, 220, 255, 0.55);
+}
+
+.card__body-val {
+  color: var(--card-accent);
+  font-weight: 600;
+}
+
+.card__desc {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: rgba(225, 240, 255, 0.88);
+  font-style: italic;
+}

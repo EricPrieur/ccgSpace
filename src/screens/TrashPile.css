@@ -1,0 +1,55 @@
+.trash {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 6px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(140, 200, 255, 0.35);
+  border-radius: 8px;
+  pointer-events: auto;
+  z-index: 4;
+  color: rgba(220, 235, 255, 0.7);
+  transition: border-color 200ms ease, color 200ms ease, transform 120ms ease, background 200ms ease;
+}
+
+.trash--has-cards {
+  cursor: help;
+  border-color: rgba(255, 130, 130, 0.6);
+  color: rgba(255, 200, 200, 0.95);
+  background: rgba(40, 10, 10, 0.55);
+}
+
+.trash--has-cards:hover {
+  border-color: rgba(255, 170, 170, 0.9);
+  transform: translateY(-1px);
+}
+
+.trash__icon {
+  width: 16px;
+  height: 16px;
+  stroke-linecap: round;
+  flex-shrink: 0;
+}
+
+.trash__count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.trash__preview {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 12;
+}

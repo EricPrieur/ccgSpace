@@ -1,0 +1,40 @@
+.fleet {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  width: 56px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 8px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(140, 200, 255, 0.35);
+  border-radius: 8px;
+  pointer-events: auto;
+  z-index: 4;
+  color: rgba(200, 220, 255, 0.7);
+  transition: border-color 200ms ease, color 200ms ease, background 200ms ease;
+}
+
+.fleet--active {
+  border-color: rgba(155, 255, 90, 0.6);
+  color: rgba(200, 255, 170, 0.95);
+  background: rgba(15, 35, 18, 0.6);
+  box-shadow: 0 0 10px rgba(120, 220, 100, 0.25);
+}
+
+.fleet__icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.fleet__count {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}

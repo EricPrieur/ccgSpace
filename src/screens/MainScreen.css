@@ -1,0 +1,135 @@
+.main-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.main-screen__bg {
+  position: absolute;
+  inset: 0;
+  /* background-image set inline from JSX so it picks up Vite's BASE_URL. */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  animation: bg-drift 60s ease-in-out infinite alternate;
+}
+
+@keyframes bg-drift {
+  from { transform: scale(1.05) translate(-1%, 0); }
+  to   { transform: scale(1.1) translate(1%, -1%); }
+}
+
+.main-screen__vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 30%, rgba(0, 0, 0, 0.55) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, transparent 35%, rgba(0, 0, 0, 0.55) 100%);
+  pointer-events: none;
+}
+
+.main-screen__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.main-screen__title {
+  font-size: clamp(3rem, 9vw, 7rem);
+  font-weight: 200;
+  letter-spacing: 0.45em;
+  margin-right: -0.45em; /* compensate trailing letter-spacing so it looks centered */
+  color: #eaf4ff;
+  text-shadow:
+    0 0 14px rgba(120, 180, 255, 0.55),
+    0 0 40px rgba(60, 120, 255, 0.35);
+}
+
+.main-screen__subtitle {
+  font-size: clamp(0.9rem, 1.6vw, 1.2rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(200, 220, 255, 0.78);
+  margin-bottom: 1.5rem;
+}
+
+.main-screen__cta {
+  position: relative;
+  appearance: none;
+  border: 1px solid rgba(140, 200, 255, 0.55);
+  background:
+    linear-gradient(180deg, rgba(40, 80, 130, 0.55) 0%, rgba(10, 25, 50, 0.55) 100%);
+  color: #eaf4ff;
+  padding: 1rem 3.5rem;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(2px);
+  transition: transform 120ms ease-out, box-shadow 200ms ease-out,
+    background 200ms ease-out, border-color 200ms ease-out;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4) inset,
+    0 0 18px rgba(80, 140, 220, 0.25),
+    0 0 36px rgba(40, 90, 180, 0.15);
+}
+
+.main-screen__cta::before,
+.main-screen__cta::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(180, 220, 255, 0.75);
+}
+
+.main-screen__cta::before {
+  top: -1px;
+  left: -1px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.main-screen__cta::after {
+  bottom: -1px;
+  right: -1px;
+  border-left: none;
+  border-top: none;
+}
+
+.main-screen__cta:hover {
+  background:
+    linear-gradient(180deg, rgba(70, 130, 200, 0.65) 0%, rgba(20, 45, 90, 0.65) 100%);
+  border-color: rgba(200, 230, 255, 0.85);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4) inset,
+    0 0 24px rgba(120, 180, 255, 0.5),
+    0 0 60px rgba(60, 130, 230, 0.35);
+  transform: translateY(-1px);
+}
+
+.main-screen__cta:active {
+  transform: translateY(1px);
+}
+
+.main-screen__cta-label {
+  position: relative;
+  z-index: 1;
+}
+
+.main-screen__footnote {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  color: rgba(200, 220, 255, 0.45);
+}

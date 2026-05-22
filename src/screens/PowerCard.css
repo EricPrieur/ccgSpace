@@ -1,0 +1,235 @@
+/* Power card — docks right of the ship panel. Roughly half the panel
+   width × half its height. Uses the same accent-driven frame as deck
+   cards. */
+
+/* Slot container: handles positioning + hosts the floating hover preview
+   outside the clipped card. `bottom` is set per-slot via inline style; the
+   default below is just a fallback. */
+.power-slot {
+  position: absolute;
+  bottom: 1rem;
+  left: calc(312px + 2rem); /* immediately right of the ship panel + 1rem gap */
+  width: 154px;
+  /* 2 slots × 161 + 8 gap = 330 px → exactly matches the ship panel height. */
+  height: 161px;
+  z-index: 4;
+  pointer-events: auto;
+}
+
+.power-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: rgba(10, 20, 40, 0.78);
+  border: 1px solid color-mix(in srgb, var(--card-accent) 60%, transparent);
+  border-radius: 10px;
+  backdrop-filter: blur(3px);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4) inset,
+    0 0 14px color-mix(in srgb, var(--card-accent) 35%, transparent),
+    0 4px 14px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  color: #eaf4ff;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  user-select: none;
+  transition: transform 120ms ease-out, filter 150ms ease-out;
+}
+
+.power-card--playable {
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4) inset,
+    0 0 18px color-mix(in srgb, var(--card-accent) 65%, transparent),
+    0 4px 14px rgba(0, 0, 0, 0.6);
+}
+
+.power-card--playable:hover {
+  transform: translateY(-2px);
+}
+
+.power-card--unplayable {
+  cursor: not-allowed;
+  filter: grayscale(0.55) brightness(0.7);
+}
+
+.power-card--source {
+  cursor: pointer;
+  filter: none;
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4) inset,
+    0 0 0 2px color-mix(in srgb, var(--card-accent) 90%, transparent),
+    0 0 22px color-mix(in srgb, var(--card-accent) 80%, transparent),
+    0 6px 18px rgba(0, 0, 0, 0.7);
+}
+
+.power-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 7px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card-accent) 35%, transparent) 0%,
+    transparent 100%
+  );
+  border-bottom: 1px solid color-mix(in srgb, var(--card-accent) 35%, transparent);
+}
+
+.power-card__name {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #f3faff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.power-card__cost {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-left: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff5b0;
+  background: rgba(247, 201, 72, 0.18);
+  border: 1px solid rgba(255, 215, 102, 0.7);
+  border-radius: 50%;
+  box-shadow: 0 0 5px rgba(255, 200, 80, 0.4);
+}
+
+.power-card__art {
+  flex: 1 1 auto;
+  position: relative;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid rgba(140, 200, 255, 0.12);
+}
+
+.power-card__art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow:
+    inset 0 -16px 24px -10px rgba(0, 0, 0, 0.7),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+.power-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--card-accent);
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* Cooldown overlay — translucent veil with a fill that drains as cd → 0. */
+.power-card__cooldown {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.power-card__cooldown-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(108, 180, 255, 0.18) 0%, rgba(108, 180, 255, 0.32) 100%);
+  transition: height 80ms linear;
+}
+
+.power-card__cooldown-text {
+  position: relative;
+  font-size: 1.4rem;
+  font-weight: 200;
+  letter-spacing: 0.15em;
+  color: #cfe2ff;
+  text-shadow: 0 0 10px rgba(140, 200, 255, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Active overlay — accent-tinted veil; fill drains as the buff expires. */
+.power-card__active {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--card-accent) 18%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--card-accent) 80%, transparent) inset,
+    0 0 18px color-mix(in srgb, var(--card-accent) 60%, transparent);
+}
+
+.power-card__active-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--card-accent) 30%, transparent) 0%,
+    color-mix(in srgb, var(--card-accent) 55%, transparent) 100%
+  );
+  transition: height 80ms linear;
+}
+
+.power-card__active-text {
+  position: relative;
+  font-size: 1.3rem;
+  font-weight: 200;
+  letter-spacing: 0.15em;
+  color: #ffe7c8;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--card-accent) 70%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pop the full-size preview to the RIGHT of the slot so stacked slots
+   don't cover each other's preview. */
+.power-slot__preview {
+  position: absolute;
+  left: calc(100% + 14px);
+  bottom: 0;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.power-card__reason {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 4px 10px;
+  background: rgba(0, 0, 0, 0.78);
+  border: 1px solid rgba(255, 120, 120, 0.55);
+  border-radius: 4px;
+  color: #ffb3b3;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  pointer-events: none;
+  white-space: nowrap;
+}
