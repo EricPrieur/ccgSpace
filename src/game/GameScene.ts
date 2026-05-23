@@ -391,7 +391,7 @@ export class GameScene {
     // collision checks against enemy projectiles.
     useFightersStore.getState().tick(
       dt,
-      { x: this.ship.x, y: this.ship.y },
+      { x: this.ship.x, y: this.ship.y, rotation: this.ship.rotation },
       this.worldW,
       this.worldH,
     );

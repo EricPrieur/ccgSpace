@@ -66,7 +66,7 @@ type FightersState = {
 
   tick: (
     dt: number,
-    player: { x: number; y: number },
+    player: { x: number; y: number; rotation: number },
     worldW: number,
     worldH: number,
   ) => void;
@@ -261,15 +261,20 @@ export const useFightersStore = create<FightersState>((set, get) => ({
         const fdx = formX - next.x;
         const fdy = formY - next.y;
         const distToForm = Math.hypot(fdx, fdy);
-        // Face the player while idling — looks alert and ready.
-        faceX = player.x - next.x;
-        faceY = player.y - next.y;
+
         if (distToForm > FIGHTER_FORMATION_TOLERANCE) {
+          // Heading to the formation slot — face the direction we're moving.
           dirX = fdx / distToForm;
           dirY = fdy / distToForm;
-          // Out-of-leash → boost back fast. Otherwise gentle approach.
           accel = leashed ? FIGHTER_ACCEL : FIGHTER_ACCEL * 0.7;
           maxSpeed = leashed ? FIGHTER_MAX_SPEED : FIGHTER_MAX_SPEED * 0.8;
+          faceX = fdx;
+          faceY = fdy;
+        } else {
+          // Settled in formation — line up parallel to the player so the
+          // sprite reads "upright" relative to your ship.
+          faceX = Math.cos(player.rotation);
+          faceY = Math.sin(player.rotation);
         }
       }
 
